@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Life Dashboard
 
-## Getting Started
+A personal daily-planning dashboard: track habits, projects, and daily
+top-3s, with an optional LLM-generated daily plan.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install
+cp .env.local.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). A local SQLite file is
+created automatically at `./data/life.db` on first run — no database setup
+needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Optional: AI daily plan
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The "generate plan" feature calls an LLM through the OpenAI SDK, so any
+OpenAI-compatible provider works — set these in `.env.local`:
 
-## Learn More
+```
+LLM_API_KEY=your-key-here
+LLM_BASE_URL=       # blank = OpenAI itself
+LLM_MODEL=gpt-4o-mini
+```
 
-To learn more about Next.js, take a look at the following resources:
+To use a different provider, just point `LLM_BASE_URL` at it — e.g. GLM
+(`https://open.bigmodel.cn/api/paas/v4`), DeepSeek, Groq, OpenRouter, or a
+local Ollama server — and set `LLM_MODEL`/`LLM_API_KEY` accordingly.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without a key, everything else (habits, daily entries, projects) still
+works — only plan generation will fail.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Each clone/run gets its own local `life.db` — nobody shares data.
+- `data/*.db*` and `.env*` are gitignored, so your data and keys never get
+  committed.

@@ -1,13 +1,13 @@
 import OpenAI from "openai";
 import type { Plan } from "./types";
 
-let glm: OpenAI | null = null;
+let llm: OpenAI | null = null;
 function client(): OpenAI {
-  glm ??= new OpenAI({ apiKey: process.env.GLM_API_KEY, baseURL: process.env.GLM_BASE_URL });
-  return glm;
+  llm ??= new OpenAI({ apiKey: process.env.LLM_API_KEY, baseURL: process.env.LLM_BASE_URL });
+  return llm;
 }
 
-const MODEL = process.env.GLM_MODEL || "glm-5.2";
+const MODEL = process.env.LLM_MODEL || "gpt-4o-mini";
 
 const SYSTEM_PROMPT = `You are Leon's personal command center agent. Based on his profile, today's
 goals, habit history, avoidance log, yesterday's plan-vs-actual diff, and

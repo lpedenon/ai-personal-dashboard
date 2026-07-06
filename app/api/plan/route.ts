@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { buildContext } from "@/lib/context";
-import { generatePlan } from "@/lib/glm";
+import { generatePlan } from "@/lib/llm";
 import { today } from "@/lib/dates";
 
 export async function POST() {
@@ -19,7 +19,7 @@ export async function POST() {
   db.prepare(
     `INSERT INTO daily_plans (date, plan_json, model) VALUES (?, ?, ?)
      ON CONFLICT(date) DO UPDATE SET plan_json = excluded.plan_json, model = excluded.model, created_at = datetime('now')`
-  ).run(date, planJson, process.env.GLM_MODEL || "glm-5.2");
+  ).run(date, planJson, process.env.LLM_MODEL || "gpt-4o-mini");
 
   return NextResponse.json(plan);
 }
